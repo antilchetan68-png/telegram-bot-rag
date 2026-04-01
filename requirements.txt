@@ -1,0 +1,7 @@
+langchain
+langchain-community
+langchain-groq
+fastembed
+faiss-cpu
+python-telegram-bot
+groq
