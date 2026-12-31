@@ -4,7 +4,7 @@ Ek single-page, no-build, no-dependency New Year card website.
 Cats + Maggi + cake + thoda sa pyaar. Sab kuch vanilla HTML / CSS / JS — koi npm install nahi.
 
 ```
-new-year-card/
+docs/
 ├── index.html      ← saara content
 ├── style.css       ← look & feel
 ├── script.js       ← games, sound, confetti (sab synth, koi mp3 nahi)
@@ -54,28 +54,34 @@ File na ho to ek cute doodle placeholder dikhta hai.
 
 ## Live karna — 3 tarike (sab free)
 
-### 1. GitHub Pages (jo already setup hai)
-Repo Settings → Pages → branch select → `/new-year-card` folder.
-Site: `https://<username>.github.io/<repo>/new-year-card/`
+### 1. GitHub Pages (recommended — 3 click)
+Repo → **Settings** → **Pages** → *Build and deployment*
+- Source: **Deploy from a branch**
+- Branch: **main** · Folder: **/docs**
+- **Save** → 1 minute wait → site live:
+
+`https://antilchetan68-png.github.io/telegram-bot-rag/`
+
+(Site `docs/` folder mein hai isliye folder `/docs` chunna hai — GitHub Pages sirf `/` ya `/docs` allow karta hai.)
 
 ### 2. Firebase Hosting (free "Spark" plan)
 ```bash
 npm i -g firebase-tools
 firebase login
-firebase init hosting      # public directory: new-year-card  (single-page app: No)
+firebase init hosting      # public directory: docs  (single-page app: No)
 firebase deploy
 ```
 Ya `firebase.json` khud bana lo:
 ```json
-{ "hosting": { "public": "new-year-card", "ignore": ["firebase.json", "**/.*", "**/node_modules/**"] } }
+{ "hosting": { "public": "docs", "ignore": ["firebase.json", "**/.*", "**/node_modules/**"] } }
 ```
 
 ### 3. Netlify / Vercel drag & drop
-`new-year-card` folder ko [app.netlify.com/drop](https://app.netlify.com/drop) pe drag kar do. Bas.
+`docs` folder ko [app.netlify.com/drop](https://app.netlify.com/drop) pe drag kar do. Bas.
 
 ## Chhoti tips
 - Phone pe kholo — sab kuch mobile-first banaya gaya hai.
-- Link WhatsApp pe bhejne se pehle `index.html` mein `og:image` ka URL absolute kar dena, tab preview image dikhegi.
+- WhatsApp / Insta preview ke liye `index.html` ka `og:image` absolute URL hai (`.../telegram-bot-rag/assets/og.jpg`). Agar kahin aur host karo to wo URL apni site ka kar dena.
 - `prefers-reduced-motion` respect hota hai (jo log animation off rakhte hain unke liye).
 
 — made with 🐾, Maggi & thoda sa pyaar
