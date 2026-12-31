@@ -435,11 +435,11 @@ h2 em{font-style:italic;color:var(--gold);text-shadow:0 0 32px rgba(255,212,121,
 .steam i:nth-child(3){left:74%;animation-delay:1.7s}
 @keyframes steamUp{0%{transform:translateY(0) scale(.6);opacity:.0}30%{opacity:.85}100%{transform:translateY(-62px) scale(1.7);opacity:0}}
 .flame{
-  position:absolute;bottom:-2px;left:50%;width:80px;height:0;margin-left:-40px;
+  position:absolute;bottom:-40px;left:50%;width:106px;height:0;margin-left:-53px;z-index:0;
   background:radial-gradient(ellipse at 50% 100%,#ffb347,#ff7b54 55%,transparent 70%);
   border-radius:50%;opacity:0;transition:height .5s,opacity .5s;filter:blur(2px);
 }
-.flame.on{height:60px;opacity:.9;animation:flick .5s ease-in-out infinite alternate}
+.flame.on{height:64px;opacity:.9;animation:flick .5s ease-in-out infinite alternate}
 @keyframes flick{to{transform:scaleY(1.18) scaleX(.94)}}
 .timer-pill{
   position:absolute;top:12px;right:12px;padding:6px 13px;border-radius:99px;
