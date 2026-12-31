@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Happy New Year 2027 🐾 — Chetan's Cat &amp; Maggi Card</title>
+<meta name="theme-color" content="#0a0f2c" />
+<meta name="description" content="Ek chhoti si New Year card — cats, Maggi, cake, thoda sa pyaar aur bohot saara masti. Made for Chetan." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Happy New Year 2027 🐾 — for Chetan" />
+<meta property="og:description" content="Cats, Maggi, cake aur dher saara pyaar. Tap karo aur card kholo." />
+<meta property="og:image" content="assets/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%90%88%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600;1,800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── ambient layers ───────────────────────────────────────────── -->
+<div class="sky" aria-hidden="true">
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <div class="glow glow-c"></div>
+  <div class="stars" id="stars"></div>
+  <div class="moon"></div>
+</div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" title="Sound on / off">
+  <span class="st-icon">🔈</span><span class="st-text">sound off</span>
+</button>
+
+<!-- ── COVER ────────────────────────────────────────────────────── -->
+<header class="cover" id="top">
+  <div class="cover-inner">
+    <p class="eyebrow reveal">31 · 12 · 2026 &nbsp;·&nbsp; New Delhi</p>
+
+    <div class="cat-orbit reveal" aria-hidden="true">
+      <svg class="hero-cat" viewBox="0 0 120 110" fill="none">
+        <path d="M28 44 L22 20 L42 32 M92 44 L98 20 L78 32" stroke="url(#g1)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 30c-19 0-33 13-33 31 0 19 14 33 33 33s33-14 33-33c0-18-14-31-33-31Z" stroke="url(#g1)" stroke-width="3.2" stroke-linejoin="round"/>
+        <circle cx="47" cy="60" r="3.6" fill="#ffd9a0"/>
+        <circle cx="73" cy="60" r="3.6" fill="#ffd9a0"/>
+        <path d="M60 70l-5 4 5 4 5-4-5-4Z" fill="#ffb3c8"/>
+        <path d="M60 78v6M60 84c-2.5 3-7 2-8-1M60 84c2.5 3 7 2 8-1" stroke="#ffd9a0" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22 68h12M22 76h10M98 68H86M98 76H88" stroke="#ffd9a0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+        <defs>
+          <linearGradient id="g1" x1="20" y1="20" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ffe6a8"/><stop offset=".55" stop-color="#f7c86b"/><stop offset="1" stop-color="#ff9ec7"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span>
+    </div>
+
+    <h1 class="cover-title reveal">
+      <span class="line-1">Happy</span>
+      <span class="line-2">New&nbsp;Year</span>
+      <span class="year" data-year>2027</span>
+    </h1>
+
+    <p class="dedication reveal">
+      for <span class="name" data-name>Chetan</span> — <span class="caveat">mere favourite insaan</span>
+    </p>
+
+    <div class="countdown reveal" id="countdown" aria-live="polite">
+      <div class="cd-unit"><b id="cdD">00</b><small>days</small></div>
+      <div class="cd-unit"><b id="cdH">00</b><small>hrs</small></div>
+      <div class="cd-unit"><b id="cdM">00</b><small>min</small></div>
+      <div class="cd-unit"><b id="cdS">00</b><small>sec</small></div>
+    </div>
+    <p class="cd-note" id="cdNote">…until the clock strikes midnight ✨</p>
+
+    <div class="cover-cta reveal">
+      <button class="btn btn-gold" id="openCard" type="button">Open your card&nbsp;🎁</button>
+      <a class="btn btn-ghost" href="#arcade">Play with cats&nbsp;🐾</a>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true"><span></span></div>
+  </div>
+
+  <div class="floating-cats" aria-hidden="true">
+    <span style="--x:8%;  --d:0s;   --t:22s">🐈</span>
+    <span style="--x:24%; --d:-6s;  --t:27s">🐈‍⬛</span>
+    <span style="--x:47%; --d:-13s; --t:31s">🐈</span>
+    <span style="--x:66%; --d:-3s;  --t:25s">🐈‍⬛</span>
+    <span style="--x:86%; --d:-18s; --t:34s">🐈</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ── SCRAPBOOK ────────────────────────────────────────────────── -->
+<section class="section" id="book">
+  <div class="section-head reveal">
+    <p class="kicker">chapter one</p>
+    <h2>Chetan&rsquo;s <em>New Year</em> Scrapbook</h2>
+    <p class="sub">Swipe / arrow keys se pages palto — 6 chhoti si yaadein, ek badi si dua.</p>
+  </div>
+
+  <div class="deck-wrap reveal">
+    <button class="deck-arrow prev" id="deckPrev" type="button" aria-label="Previous page">‹</button>
+    <div class="deck" id="deck">
+      <div class="deck-track" id="deckTrack">
+
+        <!-- 1 · the letter -->
+        <article class="sheet">
+          <div class="tape tl"></div><div class="tape tr"></div>
+          <p class="sheet-kicker">page 01 · the letter</p>
+          <h3 class="sheet-title">Dear <span data-name>Chetan</span>,</h3>
+          <div class="letter-body">
+            <p>Naya saal aa gaya, aur maine socha ki tumhe wahi dena chahiye jo tumhe sabse zyada pasand hai — <span class="hl">cats</span>, <span class="hl">Maggi</span>, <span class="hl">cake</span> aur thoda sa drama. 🐾</p>
+            <p>2027 tumhare liye ho: <span class="hl">zyada neend</span>, kam tension, unlimited Maggi, aur ek cat jo sirf tumhari godi mein sona chahe.</p>
+            <p>Tum jahan bhi ho, khush raho. Bas itni si dua hai — baaki sab main manage kar lunga. 😌</p>
+            <p class="sign">— always, tumhara insaan <span class="caveat">🐾</span></p>
+          </div>
+          <div class="polaroid" id="polaroid">
+            <div class="polaroid-frame" id="polaroidFrame">
+              <div class="polaroid-fallback">
+                <span class="pf-cat">🐈</span>
+                <span class="pf-text">yahan photo lagao<br><code>assets/photo.jpg</code></span>
+              </div>
+            </div>
+            <p class="polaroid-cap">the main character ✨</p>
+          </div>
+        </article>
+
+        <!-- 2 · cats -->
+        <article class="sheet">
+          <div class="tape tr"></div>
+          <p class="sheet-kicker">page 02 · cat corner</p>
+          <h3 class="sheet-title">Chhe billiyan, ek dil</h3>
+          <p class="sheet-sub">Har cat ko pyaar se chhuo (tap) — meow milega. Pet counter: <b id="petCount">0</b></p>
+          <div class="cat-grid" id="catGrid">
+            <button class="cat-card" type="button"><span class="cat-emoji">🐱</span><b>Mochi</b><small>sone ki expert</small></button>
+            <button class="cat-card" type="button"><span class="cat-emoji">🐈</span><b>Biscuit</b><small>Maggi ki chor</small></button>
+            <button class="cat-card" type="button"><span class="cat-emoji">🐈‍⬛</span><b>Kaali</b><small>raat ki raani</small></button>
+            <button class="cat-card" type="button"><span class="cat-emoji">😼</span><b>Masala</b><small>thoda teekha</small></button>
+            <button class="cat-card" type="button"><span class="cat-emoji">😻</span><b>Doodh</b><small>doodh ka deewana</small></button>
+            <button class="cat-card" type="button"><span class="cat-emoji">🐾</span><b>Sabzi</b><small>naam galat, pyaar sahi</small></button>
+          </div>
+          <p class="sheet-note" id="petNote">Kisi bhi cat ko tap karo… 🐾</p>
+        </article>
+
+        <!-- 3 · maggi -->
+        <article class="sheet">
+          <div class="tape tl"></div>
+          <p class="sheet-kicker">page 03 · the maggi protocol</p>
+          <h3 class="sheet-title">2 minute? Hah.</h3>
+          <div class="letter-body">
+            <p>Tumhari Maggi 2 minute ki nahi hoti. Wo <span class="hl">7 minute</span> ki hoti hai — extra masala, ek cheese slice, aur chaunk zaroori. 🍜</p>
+          </div>
+          <ul class="recipe">
+            <li><span>01</span> Paani ubalo, namak thoda sa.</li>
+            <li><span>02</span> Maggi daalo — cake ki tarah todo, todna mat.</li>
+            <li><span>03</span> Tastemaker poora, bacha kya?</li>
+            <li><span>04</span> Cheese slice + kali mirch. Non-negotiable.</li>
+            <li><span>05</span> Plate mein nikaalo, aur ek cat ko dikhao.</li>
+          </ul>
+          <button class="btn btn-gold sm" data-jump="maggi" type="button">Maggi banate hain 🍜</button>
+        </article>
+
+        <!-- 4 · cake -->
+        <article class="sheet">
+          <div class="tape tr"></div>
+          <p class="sheet-kicker">page 04 · cake, but aesthetic</p>
+          <h3 class="sheet-title">Ek slice extra, always</h3>
+          <div class="letter-body">
+            <p>Naye saal ki pehli cheesecake tumhari. Main sirf crumbs lunga. 🤍</p>
+          </div>
+          <div class="mini-cake" aria-hidden="true">
+            <div class="mc-cherry"></div>
+            <div class="mc-layer mc-top"></div>
+            <div class="mc-layer mc-mid"></div>
+            <div class="mc-layer mc-bot"></div>
+          </div>
+          <button class="btn btn-gold sm" data-jump="cake" type="button">Cake kaato 🔪</button>
+        </article>
+
+        <!-- 5 · bouquet -->
+        <article class="sheet">
+          <div class="tape tl"></div>
+          <p class="sheet-kicker">page 05 · ek bouquet</p>
+          <h3 class="sheet-title">Phool, par cats ke saath</h3>
+          <svg class="bouquet" viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <g id="bloom">
+                <circle cx="0" cy="-13" r="11"/><circle cx="12.4" cy="-4" r="11"/>
+                <circle cx="7.6" cy="10.5" r="11"/><circle cx="-7.6" cy="10.5" r="11"/>
+                <circle cx="-12.4" cy="-4" r="11"/><circle cx="0" cy="0" r="6.5" class="bloom-core"/>
+              </g>
+              <linearGradient id="wrap" x1="0" y1="150" x2="0" y2="300" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f6e7c9"/><stop offset="1" stop-color="#d9bd8d"/>
+              </linearGradient>
+            </defs>
+            <g class="stems" fill="none" stroke="#7fbf9a" stroke-width="3.4" stroke-linecap="round">
+              <path d="M150 250 C150 200 120 180 100 140"/>
+              <path d="M150 250 C150 195 150 170 150 120"/>
+              <path d="M150 250 C150 200 182 180 202 140"/>
+              <path d="M150 250 C148 205 128 195 112 168"/>
+              <path d="M150 250 C152 205 174 196 190 170"/>
+            </g>
+            <g class="leaves" fill="#5fa87f">
+              <ellipse cx="118" cy="196" rx="17" ry="7" transform="rotate(-28 118 196)"/>
+              <ellipse cx="184" cy="198" rx="17" ry="7" transform="rotate(28 184 198)"/>
+              <ellipse cx="150" cy="210" rx="15" ry="6"/>
+            </g>
+            <g class="blooms">
+              <use href="#bloom" x="100" y="132" fill="#ff9ec7"/>
+              <use href="#bloom" x="150" y="112" fill="#ffd479"/>
+              <use href="#bloom" x="202" y="132" fill="#ff9ec7"/>
+              <use href="#bloom" x="112" y="162" fill="#c9a7ff"/>
+              <use href="#bloom" x="190" y="164" fill="#9ff5d5"/>
+            </g>
+            <g class="cat-peek">
+              <text x="60" y="248" font-size="34">🐈</text>
+              <text x="212" y="250" font-size="30">🐈‍⬛</text>
+            </g>
+            <path d="M104 214 L196 214 L166 300 Q150 308 134 300 Z" fill="url(#wrap)"/>
+            <path d="M104 214 Q150 226 196 214" fill="none" stroke="#c0a377" stroke-width="2.5"/>
+            <path d="M136 268 q14 -8 28 0 q-14 6 -28 0" fill="#ff9ec7" opacity=".8"/>
+          </svg>
+          <p class="sheet-note">Ye nahi murjhayega, promise. 🌷</p>
+        </article>
+
+        <!-- 6 · bucket list -->
+        <article class="sheet">
+          <div class="tape tr"></div>
+          <p class="sheet-kicker">page 06 · 2027 bucket list</p>
+          <h3 class="sheet-title">Tick karo, pakka karna</h3>
+          <ul class="bucket" id="bucket">
+            <li><label><input type="checkbox" /><span>Ek billi ko ghar laana 🐈</span></label></li>
+            <li><label><input type="checkbox" /><span>Ek din bina Maggi rehna (bas ek din)</span></label></li>
+            <li><label><input type="checkbox" /><span>Subah 10 baje se pehle uthna — ek baar</span></label></li>
+            <li><label><input type="checkbox" /><span>Ek trip, bina planning ke</span></label></li>
+            <li><label><input type="checkbox" /><span>Khud pe ek expensive cake 💸</span></label></li>
+            <li><label><input type="checkbox" /><span>Roz thoda sa khush rehna</span></label></li>
+          </ul>
+          <div class="progress"><div class="bar" id="bucketBar"></div></div>
+          <p class="sheet-note" id="bucketNote">0 / 6 done — chalo shuru karein.</p>
+        </article>
+
+      </div>
+    </div>
+    <button class="deck-arrow next" id="deckNext" type="button" aria-label="Next page">›</button>
+  </div>
+  <div class="dots" id="dots" role="tablist" aria-label="Scrapbook pages"></div>
+</section>
+
+<!-- ── ARCADE ───────────────────────────────────────────────────── -->
+<section class="section" id="arcade">
+  <div class="section-head reveal">
+    <p class="kicker">chapter two</p>
+    <h2>The <em>Tiny</em> Arcade</h2>
+    <p class="sub">Teen games — Maggi, cake aur billiyan. Score bhi save hoga.</p>
+  </div>
+
+  <div class="tabs reveal" role="tablist" aria-label="Games">
+    <button class="tab active" data-tab="maggi" role="tab" aria-selected="true" type="button">🍜 Maggi Studio</button>
+    <button class="tab" data-tab="cake" role="tab" aria-selected="false" type="button">🎂 Cake Time</button>
+    <button class="tab" data-tab="cat" role="tab" aria-selected="false" type="button">🐾 Catch the Cat</button>
+  </div>
+
+  <!-- MAGGI GAME -->
+  <div class="panel active reveal" id="panel-maggi" role="tabpanel">
+    <div class="game">
+      <div class="game-stage">
+        <div class="stove" id="stove">
+          <div class="flame" id="flame"></div>
+          <div class="pot" id="pot">
+            <div class="water" id="water"></div>
+            <div class="noodles" id="noodles"></div>
+            <div class="steam" id="steam"><i></i><i></i><i></i></div>
+            <div class="pot-rim"></div>
+          </div>
+        </div>
+        <div class="timer-pill" id="maggiTimer">timer: --</div>
+      </div>
+
+      <div class="game-side">
+        <h4>Maggi Studio</h4>
+        <p class="game-sub">Steps sahi order mein karo. Galat tap = thoda sa drama.</p>
+        <div class="steps" id="maggiSteps">
+          <button class="step" data-step="stove" type="button"><span>1</span> Stove on karo 🔥</button>
+          <button class="step" data-step="water" type="button"><span>2</span> Paani daalo 💧</button>
+          <button class="step" data-step="maggi" type="button"><span>3</span> Maggi todo 🍜</button>
+          <button class="step" data-step="masala" type="button"><span>4</span> Tastemaker 🧂</button>
+          <button class="step" data-step="stir" type="button"><span>5</span> Chalao 2 min 🥄</button>
+          <button class="step" data-step="serve" type="button"><span>6</span> Plate mein Serve 🍽️</button>
+        </div>
+        <p class="game-msg" id="maggiMsg">Ready? Stove se shuru karo.</p>
+        <button class="btn btn-ghost sm" id="maggiReset" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAKE GAME -->
+  <div class="panel" id="panel-cake" role="tabpanel">
+    <div class="game">
+      <div class="game-stage">
+        <div class="big-cake" id="bigCake">
+          <div class="candles" id="candles">
+            <div class="candle"><i class="wick"></i><i class="fw"></i></div>
+            <div class="candle"><i class="wick"></i><i class="fw"></i></div>
+            <div class="candle"><i class="wick"></i><i class="fw"></i></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-mid"></div>
+          <div class="cake-bot"></div>
+          <div class="cake-plate"></div>
+        </div>
+        <div class="slice" id="slice">🍰</div>
+      </div>
+
+      <div class="game-side">
+        <h4>Cake Time</h4>
+        <p class="game-sub">Pehle candles bujhao, phir cake kaato. Simple.</p>
+        <div class="blow-meter"><div class="blow-fill" id="blowFill"></div></div>
+        <button class="btn btn-gold sm" id="blowBtn" type="button">Blow karo 🌬️ (hold)</button>
+        <button class="btn btn-ghost sm" id="cutBtn" type="button" disabled>Cut the cake 🔪</button>
+        <p class="game-msg" id="cakeMsg">Candles jal rahi hain — hold karke blow karo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAT GAME -->
+  <div class="panel" id="panel-cat" role="tabpanel">
+    <div class="game">
+      <div class="game-stage cat-stage">
+        <div class="playfield" id="playfield">
+          <p class="pf-start" id="pfStart">Tap &ldquo;Start&rdquo; and catch as many cats as you can 🐾</p>
+        </div>
+        <div class="hud">
+          <span>score <b id="catScore">0</b></span>
+          <span>best <b id="catBest">0</b></span>
+          <span>time <b id="catTime">20</b>s</span>
+        </div>
+      </div>
+
+      <div class="game-side">
+        <h4>Catch the Cat</h4>
+        <p class="game-sub">20 second. 🐱 = +1, 🥒 = −1 (billi darr jaati hai).</p>
+        <button class="btn btn-gold sm" id="catStart" type="button">Start 🐾</button>
+        <p class="game-msg" id="catMsg">Best score device pe save hota hai.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- compliment machine -->
+  <div class="compliment reveal">
+    <p class="kicker">bonus</p>
+    <h3 class="comp-title">Ek machine jo sirf tareef karti hai</h3>
+    <p class="comp-line" id="compLine">Button dabao, achhi baat suno. 💛</p>
+    <button class="btn btn-gold sm" id="compBtn" type="button">Ek aur bolo ✨</button>
+  </div>
+</section>
+
+<!-- ── FINALE ───────────────────────────────────────────────────── -->
+<section class="finale" id="finale">
+  <div class="finale-inner reveal">
+    <p class="kicker">chapter three</p>
+    <h2 class="finale-title">Happy New Year<br /><span data-year>2027</span></h2>
+    <p class="finale-name"><span data-name>Chetan</span> — ye saal tumhara ho. 🐾</p>
+    <div class="finale-cta">
+      <button class="btn btn-gold" id="fireworksBtn" type="button">Fireworks chalao 🎆</button>
+      <button class="btn btn-ghost" id="shareBtn" type="button">Card share karo 🔗</button>
+    </div>
+    <p class="finale-small">Banaya gaya raat ke 2 baje, Maggi ke saath. 🍜</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>happy new year 2027 ✦ cats ✦ maggi ✦ cake ✦ happy new year 2027 ✦ cats ✦ maggi ✦ cake ✦</span>
+      <span>happy new year 2027 ✦ cats ✦ maggi ✦ cake ✦ happy new year 2027 ✦ cats ✦ maggi ✦ cake ✦</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>made with <span class="paw">🐾</span>, Maggi &amp; thoda sa pyaar — for <span data-name>Chetan</span></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
