@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d12">
+  <meta name="description" content="Private live chess, text chat and voice for Chetan and Nk.">
+  <title>Chetan vs Nk — Live Chess</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <svg class="svg-defs" aria-hidden="true">
+    <symbol id="i-knight" viewBox="0 0 24 24"><path d="M7 20h11M8 17h9M9 17c0-3 1-5 4-7 2-1 3-3 2-6-3 1-5 1-7 3L5 5c-1 5 1 8 4 9M8 10l-2 2M13 7h.01"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="m7 7-3 3 3 3M4 10h13a3 3 0 0 1 3 3v1M17 17l3-3-3-3M20 14H7a3 3 0 0 1-3-3v-1"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 5h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-draw" viewBox="0 0 24 24"><path d="M8 12H4m16 0h-4M12 8V4m0 16v-4M8 8l8 8M16 8l-8 8"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15a3 3 0 0 1-3 3H9l-5 3v-6a3 3 0 0 1-1-2V7a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="m3 3 18 18M16 9V7a4 4 0 0 0-7.5-2M8 8v3a4 4 0 0 0 6.5 3M5 11a7 7 0 0 0 11.5 5.5M19 11a7 7 0 0 1-.5 2.5M12 18v3M8 21h8"/></symbol>
+    <symbol id="i-moves" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4ZM22 2 11 13"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6M9 12h11"/></symbol>
+    <symbol id="i-phone-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10.6 5.1A9 9 0 0 1 19 13l-2 2M5 5l2-2 4 5-2 2a14 14 0 0 0 4 4M15 16l-2 2a9 9 0 0 1-4-2"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4ZM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <main id="lobby-view" class="lobby-view">
+    <header class="lobby-nav">
+      <a class="brand" href="/" aria-label="Chetan and Nk chess home">
+        <span class="brand-mark"><svg><use href="#i-knight"/></svg></span>
+        <span>CN<span class="brand-slash">/</span>CHESS</span>
+      </a>
+      <div id="lobby-connection" class="connection-badge is-connecting"><span></span>Connecting</div>
+    </header>
+
+    <section class="lobby-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A private board for two</p>
+        <h1>Every move.<br><span>Same room.</span></h1>
+        <p class="hero-subtitle">Real-time chess, conversation, and live voice for <strong>Chetan</strong> and <strong>Nk</strong> — wherever you are.</p>
+        <div class="hero-features" aria-label="Features">
+          <span><svg><use href="#i-check"/></svg>Legal chess</span>
+          <span><svg><use href="#i-mic"/></svg>Live voice</span>
+          <span><svg><use href="#i-lock"/></svg>Private room</span>
+        </div>
+      </div>
+
+      <section class="room-card" aria-labelledby="room-title">
+        <div class="card-heading">
+          <span class="step-number">01</span>
+          <div><p class="mini-label">Take your seat</p><h2 id="room-title">Who is playing?</h2></div>
+        </div>
+        <div class="identity-picker" role="group" aria-label="Choose your player">
+          <button class="identity-option is-selected" data-player="Chetan" aria-pressed="true"><span class="avatar avatar-chetan">C</span><span><strong>Chetan</strong><small>Player one</small></span><span class="select-dot"></span></button>
+          <button class="identity-option" data-player="Nk" aria-pressed="false"><span class="avatar avatar-nk">N</span><span><strong>Nk</strong><small>Player two</small></span><span class="select-dot"></span></button>
+        </div>
+
+        <button id="create-room" class="button button-primary button-wide"><span>Create private room</span><span class="button-arrow">→</span></button>
+        <div class="or-divider"><span>or join your opponent</span></div>
+        <form id="join-form" class="join-form">
+          <label for="room-code-input">Six-character room code</label>
+          <div class="join-row">
+            <input id="room-code-input" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="6" placeholder="ABC234" aria-describedby="lobby-error">
+            <button id="join-room" class="button button-secondary" type="submit">Join room</button>
+          </div>
+        </form>
+        <p id="lobby-error" class="form-error" role="alert"></p>
+        <div class="room-note"><svg><use href="#i-lock"/></svg><span>No account needed. Your seat is remembered on this device if you reconnect.</span></div>
+      </section>
+    </section>
+
+    <section class="lobby-lower">
+      <div class="quick-guide">
+        <p class="eyebrow">From two phones to one board</p>
+        <div class="guide-grid">
+          <article><span>1</span><div><h3>Create & share</h3><p>Choose your name, create a room, then send its code to your opponent.</p></div></article>
+          <article><span>2</span><div><h3>Join & play</h3><p>Your opponent chooses the other name and enters the code. White moves first.</p></div></article>
+          <article><span>3</span><div><h3>Talk it through</h3><p>Open Voice and tap Start voice. Microphone access begins only with your tap.</p></div></article>
+        </div>
+      </div>
+      <aside class="recent-card">
+        <div class="recent-heading"><div><p class="mini-label">Saved on this server</p><h2>Recent matches</h2></div><svg><use href="#i-history"/></svg></div>
+        <div id="recent-matches" class="recent-matches"><p class="muted-copy">Completed games will appear here.</p></div>
+      </aside>
+    </section>
+    <footer class="lobby-footer"><span>CHETAN <b>×</b> NK</span><span>WebRTC audio is peer-to-peer. Never recorded.</span></footer>
+  </main>
+
+  <main id="game-view" class="game-view" hidden>
+    <header class="game-topbar">
+      <button id="leave-room" class="icon-button back-button" aria-label="Leave room"><svg><use href="#i-back"/></svg></button>
+      <div class="game-brand"><span class="brand-mark small"><svg><use href="#i-knight"/></svg></span><span>LIVE BOARD</span></div>
+      <button id="copy-room" class="room-code-button" title="Copy room code"><span id="header-room-code">------</span><svg><use href="#i-copy"/></svg></button>
+      <button id="share-room" class="icon-button share-button" aria-label="Share room invitation"><svg><use href="#i-share"/></svg></button>
+      <div id="game-connection" class="connection-badge is-connecting"><span></span><b>Connecting</b></div>
+    </header>
+
+    <div class="game-layout">
+      <section class="board-column" aria-label="Chess game">
+        <div id="opponent-strip" class="player-strip">
+          <span id="opponent-avatar" class="avatar">N</span>
+          <div class="player-identity"><div><strong id="opponent-name">Nk</strong><span id="opponent-color" class="color-label">Black</span></div><span id="opponent-presence" class="presence"><i></i>Not here yet</span></div>
+          <div id="opponent-voice" class="player-voice" hidden><svg><use href="#i-sound"/></svg><span>Voice</span></div>
+          <div id="opponent-captured" class="captured-tray" aria-label="Pieces captured by opponent"></div>
+        </div>
+
+        <div id="turn-banner" class="turn-banner is-waiting" role="status" aria-live="polite">
+          <span class="turn-pulse"></span><strong id="turn-status">Waiting for your opponent</strong><span id="round-label">Round 1</span>
+        </div>
+
+        <div id="board-wrap" class="board-wrap">
+          <div id="chessboard" class="chessboard" role="grid" aria-label="Chess board. Tap a piece then a destination, or drag the piece."></div>
+          <div id="board-review-badge" class="board-review-badge" hidden><span>Reviewing history</span><button id="return-live-top">Return live</button></div>
+        </div>
+
+        <div id="self-strip" class="player-strip self-strip">
+          <span id="self-avatar" class="avatar">C</span>
+          <div class="player-identity"><div><strong id="self-name">Chetan</strong><span class="you-label">You</span><span id="self-color" class="color-label">White</span></div><span id="self-presence" class="presence is-online"><i></i>Connected</span></div>
+          <div id="self-voice" class="player-voice" hidden><svg><use href="#i-mic"/></svg><span>Voice</span></div>
+          <div id="self-captured" class="captured-tray" aria-label="Pieces captured by you"></div>
+        </div>
+
+        <div id="draw-offer" class="offer-banner" hidden>
+          <span><strong id="draw-offer-name">Nk</strong> offered a draw</span>
+          <div><button id="decline-draw" class="button button-ghost">Decline</button><button id="accept-draw" class="button button-primary">Accept</button></div>
+        </div>
+
+        <div id="game-result" class="game-result" hidden>
+          <p class="mini-label">Game complete</p><h2 id="result-title">Checkmate</h2><p id="result-detail"></p>
+          <button id="rematch-button" class="button button-primary button-wide">Request rematch</button>
+          <p id="rematch-status" class="muted-copy"></p>
+        </div>
+
+        <div class="game-actions" aria-label="Game controls">
+          <button id="flip-board" class="action-button"><svg><use href="#i-flip"/></svg><span>Flip</span></button>
+          <button id="offer-draw" class="action-button"><svg><use href="#i-draw"/></svg><span>Draw</span></button>
+          <button id="resign-game" class="action-button danger"><svg><use href="#i-flag"/></svg><span>Resign</span></button>
+          <button id="open-panel" class="action-button panel-shortcut"><svg><use href="#i-chat"/></svg><span>Talk</span></button>
+        </div>
+      </section>
+
+      <aside id="side-panel" class="side-panel" aria-label="Chat, voice and move history">
+        <button id="sheet-handle" class="sheet-handle" aria-expanded="false" aria-controls="panel-content"><span></span><b id="sheet-label">Chat & voice</b><svg><use href="#i-chevron"/></svg><i id="mobile-unread" class="unread-badge" hidden>0</i></button>
+        <div id="panel-content" class="panel-content">
+          <div class="panel-tabs" role="tablist" aria-label="Game tools">
+            <button id="tab-chat" class="panel-tab is-active" role="tab" aria-selected="true" aria-controls="chat-panel" data-tab="chat"><svg><use href="#i-chat"/></svg>Chat<span id="chat-unread" class="unread-badge" hidden>0</span></button>
+            <button id="tab-voice" class="panel-tab" role="tab" aria-selected="false" aria-controls="voice-panel" data-tab="voice"><svg><use href="#i-mic"/></svg>Voice<span id="voice-dot" class="voice-tab-dot" hidden></span></button>
+            <button id="tab-moves" class="panel-tab" role="tab" aria-selected="false" aria-controls="moves-panel" data-tab="moves"><svg><use href="#i-moves"/></svg>Moves</button>
+          </div>
+
+          <section id="chat-panel" class="tab-panel chat-panel" role="tabpanel" aria-labelledby="tab-chat">
+            <div id="chat-messages" class="chat-messages" aria-live="polite" aria-relevant="additions">
+              <div id="chat-empty" class="panel-empty"><span class="empty-icon"><svg><use href="#i-chat"/></svg></span><h3>Your private conversation</h3><p>Say hello to your opponent. Messages stay with this live room.</p></div>
+            </div>
+            <div id="typing-indicator" class="typing-indicator" hidden><span></span><span></span><span></span><b>Nk is typing</b></div>
+            <form id="chat-form" class="chat-form">
+              <label class="sr-only" for="chat-input">Message your opponent</label>
+              <input id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Message your opponent…">
+              <button id="chat-send" class="send-button" type="submit" aria-label="Send message"><svg><use href="#i-send"/></svg></button>
+            </form>
+          </section>
+
+          <section id="voice-panel" class="tab-panel voice-panel" role="tabpanel" aria-labelledby="tab-voice" hidden>
+            <div class="voice-visual">
+              <div id="voice-rings" class="voice-rings"><span></span><span></span><span></span><svg><use href="#i-mic"/></svg></div>
+              <p class="mini-label">Peer-to-peer audio</p>
+              <h2 id="voice-status">Voice is off</h2>
+              <p id="voice-detail">Tap start to allow your microphone and call your opponent.</p>
+            </div>
+            <div class="voice-peer-row"><span id="voice-peer-avatar" class="avatar">N</span><div><strong id="voice-peer-name">Nk</strong><small id="voice-peer-status">Not in voice</small></div><span id="voice-peer-indicator" class="voice-peer-indicator"></span></div>
+            <div id="voice-error" class="voice-error" role="alert" hidden></div>
+            <button id="start-voice" class="button button-primary button-wide"><svg><use href="#i-mic"/></svg>Start voice</button>
+            <div id="voice-active-controls" class="voice-active-controls" hidden>
+              <button id="mute-voice" class="voice-control"><svg><use href="#i-mic"/></svg><span>Mute</span></button>
+              <button id="ptt-button" class="voice-control ptt-control" hidden><svg><use href="#i-mic"/></svg><span>Hold to talk</span></button>
+              <button id="stop-voice" class="voice-control danger"><svg><use href="#i-phone-off"/></svg><span>End</span></button>
+            </div>
+            <label class="toggle-row" for="ptt-toggle"><span><strong>Push to talk</strong><small>Only transmit while holding the button</small></span><input id="ptt-toggle" type="checkbox"><i></i></label>
+            <div class="privacy-note"><svg><use href="#i-lock"/></svg><p>Voice is encrypted in transit and never recorded or stored. HTTPS and microphone permission are required on phones.</p></div>
+          </section>
+
+          <section id="moves-panel" class="tab-panel moves-panel" role="tabpanel" aria-labelledby="tab-moves" hidden>
+            <div class="moves-heading"><div><p class="mini-label">Portable game notation</p><h2>Move history</h2></div><span id="move-count">0 moves</span></div>
+            <div id="material-summary" class="material-summary"></div>
+            <div id="moves-empty" class="panel-empty compact"><span class="empty-icon"><svg><use href="#i-moves"/></svg></span><p>The game record appears after White’s first move.</p></div>
+            <ol id="move-list" class="move-list"></ol>
+            <div id="review-controls" class="review-controls" hidden>
+              <button id="review-start" aria-label="First position">|‹</button><button id="review-prev" aria-label="Previous move">‹</button><span id="review-label">Live</span><button id="review-next" aria-label="Next move">›</button><button id="review-live">Live</button>
+            </div>
+            <div class="notation-legend"><span><i class="legend-last"></i>Last move</span><span><i class="legend-check"></i>Check</span></div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <dialog id="promotion-dialog" class="app-dialog promotion-dialog">
+    <form method="dialog">
+      <p class="mini-label">Pawn promotion</p><h2>Choose your piece</h2><p>Select the piece your pawn becomes.</p>
+      <div id="promotion-options" class="promotion-options"></div>
+      <button id="cancel-promotion" class="button button-ghost button-wide" value="cancel">Cancel move</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="app-dialog confirm-dialog">
+    <form method="dialog">
+      <span class="dialog-icon"><svg><use href="#i-flag"/></svg></span><h2 id="confirm-title">Are you sure?</h2><p id="confirm-message"></p>
+      <div class="dialog-actions"><button id="confirm-cancel" class="button button-ghost" value="cancel">Cancel</button><button id="confirm-accept" class="button button-danger" value="confirm">Confirm</button></div>
+    </form>
+  </dialog>
+
+  <audio id="remote-audio" autoplay playsinline></audio>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

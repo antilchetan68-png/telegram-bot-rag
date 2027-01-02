@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# builds
+.next/
+out/
+build/
+dist/
+
+# env & secrets
+.env
+.env*.local
+
+# misc
+.DS_Store
+*.log
+npm-debug.log*
+coverage/
+.vercel/
+next-env.d.ts
+
+# local scratch (downloaded source zips etc.)
+google_drive/
+
+# typescript incremental cache
+tsconfig.tsbuildinfo
+*.tsbuildinfo

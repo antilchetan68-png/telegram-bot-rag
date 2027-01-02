@@ -1,0 +1,28 @@
+# One-click blueprint for Render (https://render.com/deploy?repo=<this repo>).
+# Free plan supports HTTPS + WebSockets, which is what voice chat needs.
+services:
+  - type: web
+    name: chetan-vs-nk-live-chess
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --no-audit --no-fund && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Optional: set DATABASE_URL to a Render Postgres instance to archive
+      # finished games. Leave it unset and the game still plays fine.
+      - key: DATABASE_URL
+        sync: false
+      # Optional TURN relay for strict mobile/carrier networks.
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false
